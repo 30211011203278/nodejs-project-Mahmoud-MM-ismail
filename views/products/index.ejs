@@ -1,0 +1,18 @@
+<form method="GET">
+  <input name="search" placeholder="Search by name" />
+  <button>Search</button>
+</form>
+
+<a href="/products/new">Add Product</a>
+
+<ul>
+  <% products.forEach(p => { %>
+    <li>
+      <%= p.name %>
+      <a href="/products/<%= p._id %>/edit">Edit</a>
+      <form method="POST" action="/products/<%= p._id %>/delete">
+        <button>Delete</button>
+      </form>
+    </li>
+  <% }) %>
+</ul>
